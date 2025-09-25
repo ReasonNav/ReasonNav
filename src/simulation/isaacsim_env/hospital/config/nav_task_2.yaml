@@ -1,0 +1,29 @@
+command: please deliver the water to the nurse at the reception desk
+description: delivery water from water machine to person at reception
+goal:
+  orientation:
+  - 0.0
+  - 0.0
+  - 1.4871724227245477
+  position:
+  - 0.6691505908966064
+  - 2.873112678527832
+  - -8.881784197001252e-16
+  scale:
+  - 2.7573885917663574
+  - 2.7573885917663574
+  - 0.009999999776482582
+start:
+  orientation:
+  - 0.0
+  - 0.0
+  - 0.0
+  position:
+  - -32.549739837646484
+  - 5.286480903625488
+  - 1.3322676295501878e-14
+  scale:
+  - 0.5
+  - 0.5
+  - 0.009999999776482582
+taskname: water pubsrv -> reception

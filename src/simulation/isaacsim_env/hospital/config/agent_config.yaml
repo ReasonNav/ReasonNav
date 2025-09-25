@@ -1,0 +1,11 @@
+isaacsim.replicator.agent:
+  version: 0.5.0
+  global:
+    seed: 123456
+    simulation_length: 1800
+  sensor:
+    camera_num: 0
+  character:
+    command_file: agent_command.txt
+    num: 11
+    filters: 'medical'

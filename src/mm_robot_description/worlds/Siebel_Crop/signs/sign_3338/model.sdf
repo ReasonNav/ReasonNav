@@ -1,0 +1,23 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <model name="sign_3338">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0.5 -1.57 -1.57 0</pose>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <script> 
+            <uri>model://sign_3338/materials/scripts</uri>
+            <uri>model://sign_3338/materials/textures</uri>
+            <name>face/Image/3338</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

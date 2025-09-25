@@ -1,0 +1,1181 @@
+<?xml version="1.0" ?>
+<robot name="mm_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find mm_robot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find mm_robot_description)/urdf/mm_robot.trans" />
+<xacro:include filename="$(find mm_robot_description)/urdf/mm_robot.gazebo" />
+<!-- Ranger Base -->
+<!-- <xacro:include filename="$(find mm_robot_description)/urdf/ranger_mini_v2.xacro"/> -->
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.00011245430185184348 0.0010817024744360529 -0.12543090283414435" rpy="0 0 0"/>
+    <mass value="54.75900246929123"/>
+    <inertia ixx="1.536667" iyy="2.20577" izz="3.052827" ixy="-0.002447" iyz="0.000573" ixz="-0.000388"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<gazebo>
+  <plugin name="object_controller" filename="libgazebo_ros_planar_move.so">
+    <commandTopic>cmd_vel</commandTopic>
+    <odometryTopic>odom2</odometryTopic>
+    <odometryFrame>odom2</odometryFrame>
+    <odometryRate>50.0</odometryRate>
+    <robotBaseFrame>base_link</robotBaseFrame>
+  </plugin>
+</gazebo>
+<link name="base_footprint"/>
+
+<joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_footprint"/>
+    <origin xyz="0.0 0.0 -0.3385" rpy="0 0 0"/>
+</joint>
+<!-- xArm 7 with gripper -->
+<xacro:arg name="prefix" default="xarm_"/>
+<xacro:arg name="hw_ns" default="xarm"/>
+<xacro:arg name="limited" default="false"/>
+<xacro:arg name="effort_control" default="false"/>
+<xacro:arg name="velocity_control" default="false"/>
+<xacro:arg name="add_gripper" default="true"/>
+<xacro:arg name="add_vacuum_gripper" default="false"/>
+<xacro:arg name="add_bio_gripper" default="false"/>
+<xacro:arg name="model1300" default="false"/>
+
+<xacro:arg name="dof" default="7"/>
+<xacro:arg name="robot_ip" default=""/>
+<xacro:arg name="robot_type" default="xarm"/>
+<xacro:arg name="robot_sn" default=""/>
+<xacro:arg name="report_type" default="normal"/>
+
+<xacro:arg name="ros2_control_plugin" default="gazebo_ros2_control/GazeboSystem"/>
+<xacro:arg name="ros2_control_params" default="$(find xarm_description)/config/mm_robot_controllers.yaml"/>
+
+<xacro:arg name="add_realsense_d435i" default="false"/>
+<xacro:arg name="add_d435i_links" default="true"/>
+<xacro:arg name="use_gazebo_camera" default="false"/>
+
+<xacro:arg name="add_other_geometry" default="false"/>
+<xacro:arg name="geometry_type" default="box"/>
+<xacro:arg name="geometry_mass" default="0.1"/>
+<xacro:arg name="geometry_height" default="0.1"/>
+<xacro:arg name="geometry_radius" default="0.1"/>
+<xacro:arg name="geometry_length" default="0.1"/>
+<xacro:arg name="geometry_width" default="0.1"/>
+<xacro:arg name="geometry_mesh_filename" default=""/>
+<xacro:arg name="geometry_mesh_origin_xyz" default="0 0 0"/>
+<xacro:arg name="geometry_mesh_origin_rpy" default="0 0 0"/>
+<xacro:arg name="geometry_mesh_tcp_xyz" default="0 0 0"/>
+<xacro:arg name="geometry_mesh_tcp_rpy" default="0 0 0"/>
+
+<xacro:arg name="baud_checkset" default="true"/>
+<xacro:arg name="default_gripper_baud" default="2000000"/>
+
+<xacro:arg name="attach_to" default="xarm_mount_v3_1"/>
+<xacro:arg name="attach_xyz" default="-0.051253 -0.058423 0.008"/>
+<xacro:arg name="attach_rpy" default="0 0 0"/>
+<xacro:arg name="mesh_suffix" default="stl"/>
+
+<xacro:arg name="kinematics_suffix" default=""/>
+
+<xacro:include filename="$(find xarm_description)/urdf/xarm_device_macro.xacro" />
+<xacro:xarm_device prefix="$(arg prefix)" hw_ns="$(arg hw_ns)" limited="$(arg limited)" 
+  effort_control="$(arg effort_control)" velocity_control="$(arg velocity_control)"
+  add_gripper="$(arg add_gripper)" add_vacuum_gripper="$(arg add_vacuum_gripper)" 
+  add_bio_gripper="$(arg add_bio_gripper)" dof="$(arg dof)" 
+  ros2_control_plugin="$(arg ros2_control_plugin)" robot_type="$(arg robot_type)" 
+  load_gazebo_plugin="true" ros2_control_params="$(arg ros2_control_params)"
+  add_realsense_d435i="$(arg add_realsense_d435i)" 
+  add_d435i_links="$(arg add_d435i_links)" 
+  add_other_geometry="$(arg add_other_geometry)" 
+  geometry_type="$(arg geometry_type)" geometry_mass="$(arg geometry_mass)"
+  geometry_height="$(arg geometry_height)" geometry_radius="$(arg geometry_radius)"
+  geometry_length="$(arg geometry_length)" geometry_width="$(arg geometry_width)"
+  geometry_mesh_filename="$(arg geometry_mesh_filename)"
+  geometry_mesh_origin_xyz="$(arg geometry_mesh_origin_xyz)" geometry_mesh_origin_rpy="$(arg geometry_mesh_origin_rpy)"
+  geometry_mesh_tcp_xyz="$(arg geometry_mesh_tcp_xyz)" geometry_mesh_tcp_rpy="$(arg geometry_mesh_tcp_rpy)"
+  robot_ip="$(arg robot_ip)" report_type="$(arg report_type)"
+  baud_checkset="$(arg baud_checkset)" default_gripper_baud="$(arg default_gripper_baud)"
+  model1300="$(arg model1300)" attach_to="$(arg attach_to)" attach_xyz="$(arg attach_xyz)" attach_rpy="$(arg attach_rpy)"
+  robot_sn="$(arg robot_sn)" use_gazebo_camera="$(arg use_gazebo_camera)" mesh_suffix="$(arg mesh_suffix)" kinematics_suffix="$(arg kinematics_suffix)" />
+<!-- <xacro:include filename="$(find mm_robot_description)/urdf/xarm7_w_gripper.urdf.xacro"/>
+
+<joint name="Rigid 8" type="fixed">
+  <origin xyz="-0.051253 -0.058423 0.008" rpy="0 0 0"/>
+  <parent link="xarm_mount_v3_1"/>
+  <child link="xarm_link_base"/>
+</joint> -->
+
+<!-- PanTilt +  Realsense D455 -->
+<xacro:include filename="$(find pan_tilt_mechanism_description)/urdf/pan_tilt_mechanism.xacro" />
+
+<!-- <xacro:include filename="$(find mm_robot_description)/urdf/realsense_d455.urdf.xacro" />
+<xacro:arg name="use_nominal_extrinsics" default="true"/>
+<xacro:sensor_d455 parent="top_workspace_camera_mount_v13_1" name="abcd" use_nominal_extrinsics="$(arg use_nominal_extrinsics)">
+  <origin xyz="-0.007825 -0.0595 -0.071446" rpy="0 1.0472 0"/>
+  <origin xyz="-0.018 -0.012 -0.085446" rpy="0 1.0472 0"/>
+</xacro:sensor_d455>
+
+<xacro:sensor_d455 parent="top_front_camera_mount_v4_1" name="realsense" use_nominal_extrinsics="$(arg use_nominal_extrinsics)">
+  <origin xyz="0.066 -0.0355 0.0225" rpy="0 0 0"/>
+  <origin xyz="0.076 0.01 0.01" rpy="0 0 0"/>
+</xacro:sensor_d455> -->
+
+
+<gazebo reference="rplidar_a1_v3_1">
+  <material>Gazebo/Red</material>
+
+  <sensor name="laser" type="ray">
+      <pose> 0 0 0 0 0 0 </pose>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>10</update_rate>
+      <ray>
+          <scan>
+              <horizontal>
+                  <samples>1080</samples>
+                  <min_angle>-3.14</min_angle>
+                  <max_angle>3.14</max_angle>
+              </horizontal>
+          </scan>
+          <range>
+              <min>0.3</min>
+              <max>12</max>
+          </range>
+      </ray>
+      <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+          <ros>
+              <argument>~/out:=scan</argument>
+          </ros>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>rplidar_a1_v3_1</frame_name>
+      </plugin>
+  </sensor>
+</gazebo>
+<gazebo>
+<plugin name="libgazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
+  <ros>
+      <remapping>odom:=odom</remapping>
+      </ros>
+      <frame_name>odom</frame_name>
+      <body_name>base_link</body_name>
+      <update_rate>50.0</update_rate>
+      <gaussian_noise>0.01</gaussian_noise>
+  </plugin>
+</gazebo>
+<!-- Custom Structures -->
+<link name="1x1_base_mount_gusset_1">
+  <inertial>
+    <origin xyz="-0.0059197442015438695 2.277166588210422e-07 0.016580255798188042" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="3e-05" izz="2.8e-05" ixy="-0.0" iyz="0.0" ixz="7e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.15 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.15 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="1x1_base_mount_gusset_2">
+  <inertial>
+    <origin xyz="0.005919744201533891 2.288587965804112e-07 0.016580255798187893" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="3e-05" izz="2.8e-05" ixy="-0.0" iyz="-0.0" ixz="-7e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.045 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.045 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="1x1_base_mount_gusset_3">
+  <inertial>
+    <origin xyz="-0.005919744201536126 2.3342877362997339e-07 0.01658025579818593" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="3e-05" izz="2.8e-05" ixy="-0.0" iyz="0.0" ixz="7e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.15 -0.113635 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.15 -0.113635 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="1x1_base_mount_gusset_4">
+  <inertial>
+    <origin xyz="0.0059197442015414894 2.3228606327307944e-07 0.01658025579818582" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="3e-05" izz="2.8e-05" ixy="-0.0" iyz="-0.0" ixz="-7e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.045 -0.113635 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_4.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.045 -0.113635 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_base_mount_gusset_4.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="base_arm_mount_t_slot_1">
+  <inertial>
+    <origin xyz="2.3162972612410604e-06 0.11500022885894132 0.022494085377186678" rpy="0 0 0"/>
+    <mass value="0.6652616077754189"/>
+    <inertia ixx="0.011716" iyy="0.000256" izz="0.011716" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/base_arm_mount_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/base_arm_mount_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="base_arm_mount_t_slot_2">
+  <inertial>
+    <origin xyz="2.316297261259481e-06 0.11500022805924126 0.02249408537718674" rpy="0 0 0"/>
+    <mass value="0.6652616077754189"/>
+    <inertia ixx="0.011716" iyy="0.000256" izz="0.011716" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.105 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/base_arm_mount_t_slot_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.105 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/base_arm_mount_t_slot_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="xarm_mount_v3_1">
+  <inertial>
+    <origin xyz="-0.05640736460311201 -0.058414101107921834 0.0040022710464101136" rpy="0 0 0"/>
+    <mass value="0.355345742030421"/>
+    <inertia ixx="0.001228" iyy="0.000632" izz="0.001857" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.105 -0.056135 -0.0415" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_mount_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.105 -0.056135 -0.0415" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_mount_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- <link name="xarm7_v4_1">
+  <inertial>
+    <origin xyz="0.05413738209885964 0.002163451508873454 0.3195974887456915" rpy="0 0 0"/>
+    <mass value="13.700712766808032"/>
+    <inertia ixx="0.366581" iyy="0.410935" izz="0.099571" ixy="0.014117" iyz="0.012938" ixz="-0.015085"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.053747 0.000923 -0.053" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm7_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.053747 0.000923 -0.053" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm7_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link> -->
+
+
+<link name="back_vertical_t_slot_1">
+  <inertial>
+    <origin xyz="-0.5399976837027449 -0.15650568405022225 0.728965000000001" rpy="0 0 0"/>
+    <mass value="1.774030954067783"/>
+    <inertia ixx="0.220091" iyy="0.220091" izz="0.000682" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.27 0.004865 0.138865" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/back_vertical_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.27 0.004865 0.138865" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/back_vertical_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="back_vertical_t_slot_2">
+  <inertial>
+    <origin xyz="-0.5399976837027336 0.16349431594977376 0.4989649999999982" rpy="0 0 0"/>
+    <mass value="1.774030954067783"/>
+    <inertia ixx="0.220091" iyy="0.220091" izz="0.000682" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.27 0.004865 -0.091135" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/back_vertical_t_slot_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.27 0.004865 -0.091135" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/back_vertical_t_slot_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="1x1_sensor_mount_gusset_1">
+  <inertial>
+    <origin xyz="0.01658025579818062 2.3057274051163645e-07 0.005919744201539734" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="3e-05" izz="2.8e-05" ixy="0.0" iyz="0.0" ixz="-7e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2475 0.161365 -1.1322" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_sensor_mount_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2475 0.161365 -1.1322" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_sensor_mount_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="1x1_sensor_mount_gusset_2">
+  <inertial>
+    <origin xyz="0.016580255798192 2.3057273640381126e-07 0.005919744201536181" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="3e-05" izz="2.8e-05" ixy="0.0" iyz="0.0" ixz="-7e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2475 -0.158635 -1.1322" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_sensor_mount_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2475 -0.158635 -1.1322" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_sensor_mount_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="top_sensor_mount_t_slot_1">
+  <inertial>
+    <origin xyz="5.914622813490977e-06 0.16000023057259438 0.02250231629726085" rpy="0 0 0"/>
+    <mass value="0.6652616077754189"/>
+    <inertia ixx="0.011716" iyy="0.000256" izz="0.011716" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.225 0.161365 -1.1547" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/top_sensor_mount_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.225 0.161365 -1.1547" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/top_sensor_mount_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="2x2_vertical_t_slot_gusset_1">
+  <inertial>
+    <origin xyz="6.141467406850509e-08 0.009783863847221533 0.03119690395385801" rpy="0 0 0"/>
+    <mass value="0.16660936543074356"/>
+    <inertia ixx="0.000271" iyy="0.000159" izz="0.000165" ixy="0.0" iyz="6.7e-05" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.27 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/2x2_vertical_t_slot_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.27 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/2x2_vertical_t_slot_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="2x2_vertical_t_slot_gusset_2">
+  <inertial>
+    <origin xyz="-6.141467578935078e-08 -0.009783402702053648 0.031196903953856107" rpy="0 0 0"/>
+    <mass value="0.16660936543074356"/>
+    <inertia ixx="0.000271" iyy="0.000159" izz="0.000165" ixy="0.0" iyz="-6.7e-05" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.27 -0.113635 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/2x2_vertical_t_slot_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.27 -0.113635 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/2x2_vertical_t_slot_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<link name="FT120_lidar_mount_v12_1">
+  <inertial>
+    <origin xyz="0.006147361061727086 0.06999519801885087 0.001678011602469054" rpy="0 0 0"/>
+    <mass value="0.044623884726580285"/>
+    <inertia ixx="0.000213" iyy="0.000114" izz="0.0001" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2025 0.200365 -1.1772" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/FT120_lidar_mount_v12_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2025 0.200365 -1.1772" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/FT120_lidar_mount_v12_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="FT120_lidar_v6_1">
+  <inertial>
+    <origin xyz="-0.11650175037551168 0.19366931667484316 -1.0419947274947006" rpy="0 0 0"/>
+    <mass value="0.1749839510399794"/>
+    <inertia ixx="0.000302" iyy="0.000337" izz="0.000249" ixy="-0.0" iyz="-1e-06" ixz="-5.9e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.06332 0.32405 -2.22382" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/FT120_lidar_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.06332 0.32405 -2.22382" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/FT120_lidar_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<!-- 
+
+<link name="top_workspace_camera_mount_v13_1">
+  <inertial>
+    <origin xyz="-0.002805854018531423 -0.011999789330797156 -0.04508890556657996" rpy="0 0 0"/>
+    <mass value="0.035686920529572036"/>
+    <inertia ixx="5.3e-05" iyy="3.2e-05" izz="2.5e-05" ixy="0.0" iyz="-0.0" ixz="-5e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2025 -0.010635 -1.1772" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/top_workspace_camera_mount_v13_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2025 -0.010635 -1.1772" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/top_workspace_camera_mount_v13_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="D455_depth_camera_v6_1">
+  <inertial>
+    <origin xyz="0.006380500641949088 0.04754629583878427 -0.011333902134937679" rpy="0 0 0"/>
+    <mass value="0.08050715531480435"/>
+    <inertia ixx="9.5e-05" iyy="9e-06" izz="9.6e-05" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.210325 0.0475 -1.109254" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/D455_depth_camera_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.210325 0.0475 -1.109254" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/D455_depth_camera_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<link name="zed2i_mount_v7_1">
+  <inertial>
+    <origin xyz="0.029294183189452844 0.015000230572575685 0.0029999999999983373" rpy="0 0 0"/>
+    <mass value="0.02538172067108619"/>
+    <inertia ixx="6e-06" iyy="2.6e-05" izz="3.1e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.225 -0.143635 -1.1997" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/zed2i_mount_v7_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.225 -0.143635 -1.1997" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/zed2i_mount_v7_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="zed2i_v3_1">
+  <inertial>
+    <origin xyz="-0.003240767484649326 -0.003640467986116558 0.014952477875067816" rpy="0 0 0"/>
+    <mass value="0.16995249797176556"/>
+    <inertia ixx="0.000402" iyy="3.3e-05" izz="0.000411" ixy="7e-06" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.1525 -0.158635 -1.2057" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/zed2i_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.1525 -0.158635 -1.2057" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/zed2i_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link> -->
+
+<link name="jetson_orin_nx_mount_v6_1">
+  <inertial>
+    <origin xyz="0.004370742625129709 0.0013795694362984112 -0.06500000000000666" rpy="0 0 0"/>
+    <mass value="0.06807844560113094"/>
+    <inertia ixx="0.000187" iyy="0.000117" izz="7.1e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2475 -0.158635 -0.364" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/jetson_orin_nx_mount_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2475 -0.158635 -0.364" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/jetson_orin_nx_mount_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="jetson_orin_nx_v3_1">
+  <inertial>
+    <origin xyz="0.029391976278995258 0.0462427025185214 -0.04262925181755606" rpy="0 0 0"/>
+    <mass value="0.13870431289802143"/>
+    <inertia ixx="0.000517" iyy="0.000348" izz="0.00029" ixy="-1e-06" iyz="-1e-06" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2355 -0.11625 -0.34275" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/jetson_orin_nx_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2355 -0.11625 -0.34275" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/jetson_orin_nx_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="respeaker_mount_v4_1">
+  <inertial>
+    <origin xyz="0.0015709420853756983 2.30572594434042e-07 0.00552423084180087" rpy="0 0 0"/>
+    <mass value="0.05690253439901412"/>
+    <inertia ixx="3e-05" iyy="2.7e-05" izz="5.5e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.225 -0.071135 -1.1997" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/respeaker_mount_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.225 -0.071135 -1.1997" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/respeaker_mount_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="respeaker_mic_v3_1">
+  <inertial>
+    <origin xyz="0.00023822583220631244 -4.1813313309768674e-05 0.006501390740217827" rpy="0 0 0"/>
+    <mass value="0.05673637742119964"/>
+    <inertia ixx="2.2e-05" iyy="2.1e-05" izz="4.2e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.225 -0.071135 -1.2097" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/respeaker_mic_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.225 -0.071135 -1.2097" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/respeaker_mic_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="xarm_control_box_mount_v8_1">
+  <inertial>
+    <origin xyz="0.006826422058051174 0.07000023057257597 0.006543660462561678" rpy="0 0 0"/>
+    <mass value="0.07695751696804144"/>
+    <inertia ixx="0.000145" iyy="5.2e-05" izz="0.000115" ixy="-0.0" iyz="-0.0" ixz="-1.2e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.27 0.071365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_control_box_mount_v8_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.27 0.071365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_control_box_mount_v8_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="xarm_dc_control_box_v2_1">
+  <inertial>
+    <origin xyz="0.08108808374825802 0.000811733458712229 -0.009828718996664848" rpy="0 0 0"/>
+    <mass value="8.785670627599131"/>
+    <inertia ixx="0.054244" iyy="0.023399" izz="0.069238" ixy="-0.000473" iyz="0.0" ixz="-7.3e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2475 0.001365 -0.0445" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_dc_control_box_v2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2475 0.001365 -0.0445" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_dc_control_box_v2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- <link name="xarm_gripper_v3_1">
+  <inertial>
+    <origin xyz="6.725112371869235e-05 6.385248677138198e-05 -0.06345801060924172" rpy="0 0 0"/>
+    <mass value="0.3271489254061396"/>
+    <inertia ixx="0.000767" iyy="0.000585" izz="0.000278" ixy="-0.0" iyz="-1e-06" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.259921 0.000922 -0.173004" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_gripper_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.259921 0.000922 -0.173004" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/xarm_gripper_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link> -->
+
+<link name="jetson_xavier_nx_v6_1">
+  <inertial>
+    <origin xyz="0.016906487537729886 0.0002802515300935893 0.06901362750636983" rpy="0 0 0"/>
+    <mass value="0.0891438669649036"/>
+    <inertia ixx="0.000264" iyy="0.000183" izz="0.000119" ixy="-1e-06" iyz="-2e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2475 0.161365 -0.227" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/jetson_xavier_nx_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2475 0.161365 -0.227" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/jetson_xavier_nx_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- <link name="top_front_camera_mount_v4_1">
+  <inertial>
+    <origin xyz="0.04522349169835585 0.012000230572584496 0.01127215638476975" rpy="0 0 0"/>
+    <mass value="0.041422264326690515"/>
+    <inertia ixx="3.5e-05" iyy="3.2e-05" izz="5.7e-05" ixy="-0.0" iyz="-0.0" ixz="-6e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.225 0.013365 -1.1997" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/top_front_camera_mount_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.225 0.013365 -1.1997" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/top_front_camera_mount_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="D455_depth_camera_v6__1__1">
+  <inertial>
+    <origin xyz="0.013005724265549523 0.047546295838784156 -0.00014092420729405752" rpy="0 0 0"/>
+    <mass value="0.08050715531480435"/>
+    <inertia ixx="9.6e-05" iyy="9e-06" izz="9.5e-05" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.159 0.0475 -1.2257" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/D455_depth_camera_v6__1__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.159 0.0475 -1.2257" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/D455_depth_camera_v6__1__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link> -->
+
+<link name="1x1_middle_mount_gusset_1">
+  <inertial>
+    <origin xyz="-0.005919744201544341 0.01658048637077704 -1.45328193923433e-13" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="2.8e-05" izz="3e-05" ixy="7e-06" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.27 0.138865 -0.4965" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_middle_mount_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.27 0.138865 -0.4965" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_middle_mount_gusset_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="middle_mount_t_slot_1">
+  <inertial>
+    <origin xyz="-0.02249768370274402 0.11500023057259008 -5.914622813296688e-06" rpy="0 0 0"/>
+    <mass value="0.44350773851694575"/>
+    <inertia ixx="0.003519" iyy="0.00017" izz="0.003519" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2925 0.116365 -0.4965" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/middle_mount_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2925 0.116365 -0.4965" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/middle_mount_t_slot_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="1x1_middle_mount_gusset_2">
+  <inertial>
+    <origin xyz="0.016580255798455512 0.005919974774403147 1.4471757125988916e-13" rpy="0 0 0"/>
+    <mass value="0.07939545502662479"/>
+    <inertia ixx="2.8e-05" iyy="2.8e-05" izz="3e-05" ixy="-7e-06" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.2925 -0.113635 -0.4965" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_middle_mount_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.2925 -0.113635 -0.4965" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/1x1_middle_mount_gusset_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="rplidar_a1_mount_v4_1">
+  <inertial>
+    <origin xyz="-0.0020764270136338636 -0.0449997353120814 0.007008654898382339" rpy="0 0 0"/>
+    <mass value="0.8099382737385027"/>
+    <inertia ixx="0.000852" iyy="0.001365" izz="0.002103" ixy="-0.0" iyz="0.0" ixz="1.4e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.2675 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/rplidar_a1_mount_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.2675 0.116365 0.0035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/rplidar_a1_mount_v4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="rplidar_a1_v3_1">
+  <inertial>
+    <origin xyz="-0.03707294481044926 0.02039034412796356 0.03382785689426547" rpy="0 0 0"/>
+    <mass value="0.1799304666823951"/>
+    <inertia ixx="0.00011" iyy="0.000152" izz="0.000197" ixy="-0.0" iyz="-0.0" ixz="6e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.296283 0.181365 0.0005" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/rplidar_a1_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.296283 0.181365 0.0005" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/rplidar_a1_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<link name="ayl_speaker_mount_v3_1">
+  <inertial>
+    <origin xyz="-8.326672684688674e-15 0.0002747291219626219 0.010085185215711223" rpy="0 0 0"/>
+    <mass value="0.4376119611060379"/>
+    <inertia ixx="0.000298" iyy="0.000302" izz="0.000531" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.315 -0.1 -0.5415" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/ayl_speaker_mount_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.315 -0.1 -0.5415" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find mm_robot_description)/meshes/ayl_speaker_mount_v3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Rigid 1" type="fixed">
+  <origin xyz="0.15 -0.116365 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="1x1_base_mount_gusset_1"/>
+</joint>
+
+<joint name="Rigid 2" type="fixed">
+  <origin xyz="-0.045 -0.116365 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="1x1_base_mount_gusset_2"/>
+</joint>
+
+<joint name="Rigid 3" type="fixed">
+  <origin xyz="0.15 0.113635 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="1x1_base_mount_gusset_3"/>
+</joint>
+
+<joint name="Rigid 4" type="fixed">
+  <origin xyz="-0.045 0.113635 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="1x1_base_mount_gusset_4"/>
+</joint>
+
+<joint name="Rigid 5" type="fixed">
+  <origin xyz="0.0 -0.116365 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="base_arm_mount_t_slot_1"/>
+</joint>
+
+<joint name="Rigid 6" type="fixed">
+  <origin xyz="0.105 -0.116365 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="base_arm_mount_t_slot_2"/>
+</joint>
+
+<joint name="Rigid 7" type="fixed">
+  <origin xyz="0.0 0.1725 0.045" rpy="0 0 0"/>
+  <parent link="base_arm_mount_t_slot_2"/>
+  <child link="xarm_mount_v3_1"/>
+</joint>
+
+<!-- <joint name="Rigid 8" type="fixed">
+  <origin xyz="-0.051253 -0.058423 0.008" rpy="0 0 0"/>
+  <parent link="xarm_mount_v3_1"/>
+  <child link="xarm7_v4_1"/>
+</joint> -->
+
+<joint name="Rigid 9" type="fixed">
+  <origin xyz="0.27 -0.004865 -0.138865" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="back_vertical_t_slot_1"/>
+</joint>
+
+<joint name="Rigid 10" type="fixed">
+  <origin xyz="0.27 -0.004865 0.091135" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="back_vertical_t_slot_2"/>
+</joint>
+
+<joint name="Rigid 11" type="fixed">
+  <origin xyz="-0.5175 -0.1565 1.271065" rpy="0 0 0"/>
+  <parent link="back_vertical_t_slot_1"/>
+  <child link="1x1_sensor_mount_gusset_1"/>
+</joint>
+
+<joint name="Rigid 12" type="fixed">
+  <origin xyz="-0.5175 0.1635 1.041065" rpy="0 0 0"/>
+  <parent link="back_vertical_t_slot_2"/>
+  <child link="1x1_sensor_mount_gusset_2"/>
+</joint>
+
+<joint name="Rigid 13" type="fixed">
+  <origin xyz="0.0225 0.0 0.0225" rpy="0 0 0"/>
+  <parent link="1x1_sensor_mount_gusset_1"/>
+  <child link="top_sensor_mount_t_slot_1"/>
+</joint>
+
+<joint name="Rigid 14" type="fixed">
+  <origin xyz="-0.27 -0.116365 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="2x2_vertical_t_slot_gusset_1"/>
+</joint>
+
+<joint name="Rigid 15" type="fixed">
+  <origin xyz="-0.27 0.113635 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="2x2_vertical_t_slot_gusset_2"/>
+</joint>
+
+ <joint name="Rigid 16" type="fixed">
+  <origin xyz="0.0225 -0.039 0.0225" rpy="0 0 0"/>
+  <parent link="top_sensor_mount_t_slot_1"/>
+  <child link="FT120_lidar_mount_v12_1"/>
+</joint>
+
+<joint name="Rigid 17" type="fixed">
+  <origin xyz="0.13918 -0.123685 1.04662" rpy="0 0 0"/>
+  <parent link="FT120_lidar_mount_v12_1"/>
+  <child link="FT120_lidar_v6_1"/>
+</joint>
+
+<!--
+<joint name="Rigid 18" type="fixed">
+  <origin xyz="0.0225 0.172 0.0225" rpy="0 0 0"/>
+  <parent link="top_sensor_mount_t_slot_1"/>
+  <child link="top_workspace_camera_mount_v13_1"/>
+</joint>
+
+<joint name="Rigid 19" type="fixed">
+  <origin xyz="-0.007825 -0.0595 -0.071446" rpy="0 0 0"/>
+  <parent link="top_workspace_camera_mount_v13_1"/>
+  <child link="D455_depth_camera_v6_1"/>
+</joint>
+
+<joint name="Rigid 24" type="fixed">
+  <origin xyz="0.0 0.305 0.045" rpy="0 0 0"/>
+  <parent link="top_sensor_mount_t_slot_1"/>
+  <child link="zed2i_mount_v7_1"/>
+</joint>
+
+<joint name="Rigid 25" type="fixed">
+  <origin xyz="0.0725 0.015 0.006" rpy="0 0 0"/>
+  <parent link="zed2i_mount_v7_1"/>
+  <child link="zed2i_v3_1"/>
+</joint> -->
+
+<joint name="Rigid 26" type="fixed">
+  <origin xyz="-0.5175 0.1635 0.272865" rpy="0 0 0"/>
+  <parent link="back_vertical_t_slot_2"/>
+  <child link="jetson_orin_nx_mount_v6_1"/>
+</joint>
+
+<joint name="Rigid 27" type="fixed">
+  <origin xyz="0.012 -0.042385 -0.02125" rpy="0 0 0"/>
+  <parent link="jetson_orin_nx_mount_v6_1"/>
+  <child link="jetson_orin_nx_v3_1"/>
+</joint>
+
+<joint name="Rigid 30" type="fixed">
+  <origin xyz="-0.0225 0.115 0.0225" rpy="0 0 0"/>
+  <parent link="middle_mount_t_slot_1"/>
+  <child link="respeaker_mount_v4_1"/>
+</joint>
+
+<joint name="Rigid 31" type="fixed">
+  <origin xyz="0.0 0.0 0.01" rpy="0 0 0"/>
+  <parent link="respeaker_mount_v4_1"/>
+  <child link="respeaker_mic_v3_1"/>
+</joint>
+
+<joint name="Rigid 32" type="fixed">
+  <origin xyz="0.0 0.045 0.0" rpy="0 0 0"/>
+  <parent link="2x2_vertical_t_slot_gusset_1"/>
+  <child link="xarm_control_box_mount_v8_1"/>
+</joint>
+
+<joint name="Rigid 33" type="fixed">
+  <origin xyz="0.0225 0.07 0.048" rpy="0 0 0"/>
+  <parent link="xarm_control_box_mount_v8_1"/>
+  <child link="xarm_dc_control_box_v2_1"/>
+</joint>
+
+<!-- <joint name="Rigid 34" type="fixed">
+  <origin xyz="0.206174 1e-06 0.120004" rpy="0 0 0"/>
+  <parent link="xarm7_v4_1"/>
+  <child link="xarm_gripper_v3_1"/>
+</joint> -->
+
+<joint name="Rigid 35" type="fixed">
+  <origin xyz="-0.5175 -0.1565 0.365865" rpy="0 0 0"/>
+  <parent link="back_vertical_t_slot_1"/>
+  <child link="jetson_xavier_nx_v6_1"/>
+</joint>
+
+<!-- <joint name="Rigid 36" type="fixed">
+  <origin xyz="0.0 0.148 0.045" rpy="0 0 0"/>
+  <parent link="top_sensor_mount_t_slot_1"/>
+  <child link="top_front_camera_mount_v4_1"/>
+</joint>
+
+<joint name="Rigid 37" type="fixed">
+  <origin xyz="0.066 -0.0355 0.0225" rpy="0 0 0"/>
+  <parent link="top_front_camera_mount_v4_1"/>
+  <child link="D455_depth_camera_v6__1__1"/>
+</joint> -->
+
+<joint name="Rigid 38" type="fixed">
+  <origin xyz="-0.54 -0.134 0.635365" rpy="0 0 0"/>
+  <parent link="back_vertical_t_slot_1"/>
+  <child link="1x1_middle_mount_gusset_1"/>
+</joint>
+
+<joint name="Rigid 39" type="fixed">
+  <origin xyz="-0.0225 0.0225 0.0" rpy="0 0 0"/>
+  <parent link="1x1_middle_mount_gusset_1"/>
+  <child link="middle_mount_t_slot_1"/>
+</joint>
+
+<joint name="Rigid 41" type="fixed">
+  <origin xyz="0.0 0.23 0.0" rpy="0 0 0"/>
+  <parent link="middle_mount_t_slot_1"/>
+  <child link="1x1_middle_mount_gusset_2"/>
+</joint>
+
+<joint name="Rigid 42" type="fixed">
+  <origin xyz="0.2675 -0.116365 -0.0035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="rplidar_a1_mount_v4_1"/>
+</joint>
+
+<joint name="Rigid 43" type="fixed">
+  <origin xyz="0.028783 -0.065 0.003" rpy="0 0 0"/>
+  <parent link="rplidar_a1_mount_v4_1"/>
+  <child link="rplidar_a1_v3_1"/>
+</joint>
+<joint name="Rigid 45" type="fixed">
+  <origin xyz="-0.0225 0.215 0.0225" rpy="0 0 0"/>
+  <parent link="middle_mount_t_slot_1"/>
+  <child link="ayl_speaker_mount_v3_1"/>
+</joint>
+<joint name="Rigid 46" type="fixed">
+  <origin xyz="0.0 0.16 0.045" rpy="0 0 -1.57079632679"/>
+  <parent link="top_sensor_mount_t_slot_1"/>
+  <child link="pan_base_v4_1"/>
+</joint>
+</robot>

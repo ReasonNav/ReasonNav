@@ -1,0 +1,199 @@
+<?xml version="1.0" ?>
+<robot name="pan_tilt_mechanism" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find pan_tilt_mechanism_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find pan_tilt_mechanism_description)/urdf/pan_tilt_mechanism.trans" />
+<xacro:include filename="$(find pan_tilt_mechanism_description)/urdf/pan_tilt_mechanism.gazebo" />
+<link name="pan_base_v4_1">
+  <inertial>
+    <origin xyz="2.2771002449348032e-05 0.011785212424168558 0.006315745207072196" rpy="0 0 0"/>
+    <mass value="0.28208262557145075"/>
+    <inertia ixx="0.000103" iyy="0.000117" izz="0.000198" ixy="-0.0" iyz="-1.6e-05" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="steel_satin"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="ST3215_v5_1">
+  <inertial>
+    <origin xyz="0.016877183343657655 0.02191425702072898 0.010251219185305346" rpy="0 0 0"/>
+    <mass value="0.0658962961901927"/>
+    <inertia ixx="1.4e-05" iyy="1e-05" izz="1.8e-05" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.016 -0.01736 -0.02411" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/ST3215_v5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="opaque245245246"/>
+  </visual>
+  <collision>
+    <origin xyz="0.016 -0.01736 -0.02411" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/ST3215_v5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="tilt_joint_v6_1">
+  <inertial>
+    <origin xyz="-0.018625000000000023 1.0517011983512958e-09 0.025194535131634728" rpy="0 0 0"/>
+    <mass value="0.03464413200860505"/>
+    <inertia ixx="6e-06" iyy="1.6e-05" izz="1.2e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0192 -0.05011 -0.03436" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/tilt_joint_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="steel_satin"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0192 -0.05011 -0.03436" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/tilt_joint_v6_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="ST3215_v5__1__1">
+  <inertial>
+    <origin xyz="1.2191853053328218e-06 -0.01083574196821524 0.018322816656342347" rpy="0 0 0"/>
+    <mass value="0.0658962961901927"/>
+    <inertia ixx="1.8e-05" iyy="1e-05" izz="1.4e-05" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.000575 -0.05011 -0.07236" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/ST3215_v5__1__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="opaque245245246"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.000575 -0.05011 -0.07236" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/ST3215_v5__1__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="camera_mount_v5_1">
+  <inertial>
+    <origin xyz="0.010681966962407325 0.03879673233598512 -0.0067922832070226175" rpy="0 0 0"/>
+    <mass value="0.09125900141183689"/>
+    <inertia ixx="2e-05" iyy="8.9e-05" izz="0.000103" ixy="-0.0" iyz="3e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.009675 -0.01736 -0.10756" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/camera_mount_v5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="steel_satin"/>
+  </visual>
+  <collision>
+    <origin xyz="0.009675 -0.01736 -0.10756" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/camera_mount_v5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Board_v2_1">
+  <inertial>
+    <origin xyz="-0.021042098428468416 0.011834428081286345 0.002808841964759067" rpy="0 0 0"/>
+    <mass value="0.030278357579140644"/>
+    <inertia ixx="3e-06" iyy="4e-06" izz="7e-06" ixy="-1e-06" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0185 0.017 -0.011" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/Board_v2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="opaque01280"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0185 0.017 -0.011" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/Board_v2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- <link name="D455_depth_camera_v2_1">
+  <inertial>
+    <origin xyz="-4.551881477093218e-05 0.01608483488215784 -0.0001411186663222569" rpy="0 0 0"/>
+    <mass value="0.6309616740485832"/>
+    <inertia ixx="7e-05" iyy="0.000751" izz="0.000747" ixy="-0.0" iyz="-1e-06" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.000575 -0.06422 -0.099073" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/D455_depth_camera_v2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="steel_satin"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.000575 -0.06422 -0.099073" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find pan_tilt_mechanism_description)/meshes/D455_depth_camera_v2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link> -->
+<xacro:arg name="use_nominal_extrinsics" default="false"/>
+<xacro:include filename="$(find pan_tilt_mechanism_description)/urdf/realsense_d455.urdf.xacro" />
+<xacro:sensor_d455 parent="camera_mount_v5_1" name="realsense" use_nominal_extrinsics="$(arg use_nominal_extrinsics)">
+  <origin xyz="0.01025 0.057065 -0.022736" rpy="0 0 1.5707"/>
+</xacro:sensor_d455>
+
+<joint name="pan_base_to_motor" type="fixed">
+  <origin xyz="-0.016 0.01736 0.02411" rpy="0 0 0"/>
+  <parent link="pan_base_v4_1"/>
+  <child link="ST3215_v5_1"/>
+</joint>
+
+<joint name="tilt_joint" type="revolute">
+  <origin xyz="0.0352 0.03275 0.01025" rpy="0 0 0"/>
+  <parent link="ST3215_v5_1"/>
+  <child link="tilt_joint_v6_1"/>
+  <axis xyz="1.0 0.0 0.0"/>
+  <limit upper="0.523599" lower="-1.570796" effort="100" velocity="100"/>
+</joint>
+
+<joint name="pan_joint" type="revolute">
+  <origin xyz="-0.018625 0.0 0.038" rpy="0 0 0"/>
+  <parent link="tilt_joint_v6_1"/>
+  <child link="ST3215_v5__1__1"/>
+  <axis xyz="0.0 0.0 -1.0"/>
+  <limit upper="3.141593" lower="-3.141593" effort="100" velocity="100"/>
+</joint>
+
+<joint name="tilt_motor_to_cam" type="fixed">
+  <origin xyz="-0.01025 -0.03275 0.0352" rpy="0 0 0"/>
+  <parent link="ST3215_v5__1__1"/>
+  <child link="camera_mount_v5_1"/>
+</joint>
+
+<joint name="pan_base_to_board" type="fixed">
+  <origin xyz="0.0185 -0.017 0.011" rpy="0 0 0"/>
+  <parent link="pan_base_v4_1"/>
+  <child link="Board_v2_1"/>
+</joint>
+
+<!-- <joint name="Rigid 10" type="fixed">
+  <origin xyz="0.01025 0.04686 -0.008487" rpy="0 0 0"/>
+  <parent link="camera_mount_v5_1"/>
+  <child link="D455_depth_camera_v2_1"/>
+</joint> -->
+
+</robot>

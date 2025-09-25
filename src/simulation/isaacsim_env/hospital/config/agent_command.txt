@@ -1,0 +1,69 @@
+Spawn Character    17.5 15 0 90     # D-26 doctor in front of 3026 (Dr. A)
+Spawn Character_01 1.5 3.5 0 0      # N-RD nurse at main reception desk
+Spawn Character_02 -24 15 0 -90     # N-SB nurse at stair_B/storage_C
+Spawn Character_03 -39 17 0 0       # P-13 patient at 3013
+Spawn Character_04 -45 8 0 0        # D-02 doctor at 3002 (Dr. B)
+Spawn Character_05 -32 2.5 0 150    # P-VM patient at public service near vending machine
+Spawn Character_06 24 -3 0 -90      # N-RM nurse at reception room
+Spawn Character_07 -7.5 -0.5 0 0    # P-WA patient at waiting area
+Spawn Character_08 24 20 0 -90      # D-33 doctor in 3033 (Dr. C)
+Spawn Character_09 -11 12 0 0       # P-17 patient in front of 3017
+Spawn Character_10 15 4 0 -90       # P-41 patient in front of 3041 (restroom)
+
+Character LookAround 10
+Character_01 Idle 10
+Character_02 Idle 10
+Character_03 LookAround 10
+Character_04 Idle 10
+Character_05 LookAround 10
+Character_06 Idle 10
+Character_07 Idle 10
+Character_08 Idle 10
+Character_09 Idle 10
+Character_10 LookAround 10
+
+#Role Character       default doctor stuff left right up down
+#Role Character_01    default nurse stuff left right up down
+#Role Character_02    default nurse stuff left right up down
+#Role Character_03    default patient left right up down
+#Role Character_04    default doctor stuff left right up down
+#Role Character_05    default patient left right up down
+#Role Character_06    default nurse stuff left right up down
+#Role Character_07    default patient left right up down
+#Role Character_08    default doctor stuff left right up down
+#Role Character_09    default patient left right up down
+#Role Character_10    default patient left right up down
+
+#Known default  
+- Sorry, I don’t know the answer. You can try asking another staff member or follow the red directional signs.  
+
+#Known stuff  
+- Dr. Emily Chen’s office is in room 3026.
+- Dr. Michael Lee’s office is in room 3002.
+- Dr. Sarah Patel's office is in room 3033.
+- Vending machines are in the Public Service area and next to the Reception desk.  
+- Restrooms are located adjacent to room 3041 and 3040.  
+- For general information and appointment scheduling, please go to the Reception desk.
+
+#Known doctor  
+- I’m a doctor here. You can ask me medical questions or schedule a consultation.  
+- Please see Reception to book or change an appointment.  
+
+#Known nurse  
+- I’m a nurse. I can help you register, check your appointment time, or direct you to the correct room.  
+- Reception services:  Nurse Rachel Owens at the main desk;  Nurse Sofia Ahmed in the Reception room  
+
+#Known patient  
+- I’m a patient waiting for my appointment. If you need help, please take a number at the Public Service counter and have a seat in the Waiting area. 
+
+#Known left
+- The room is on your left. Yes.
+
+#Known right
+- The room is on your right. Yes.
+
+#Known up
+- The room is straight ahead. Yes.
+
+#Known down
+- The room is behind you. Yes.

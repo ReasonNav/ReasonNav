@@ -1,0 +1,220 @@
+<?xml version="1.0" ?>
+<robot name="mm_robot" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<xacro:property name="body_color" value="Gazebo/Silver" />
+
+<!-- <gazebo>
+  <plugin filename="libgazebo_ros2_control.so" name="mm_robot_full_gazebo_ros2_control">
+      <robot_sim_type>gazebo_ros2_control/GazeboSystem</robot_sim_type>
+      <parameters>$(find mm_robot_description)/config/mm_robot_controllers.yaml</parameters>
+  </plugin>
+</gazebo>  -->
+
+<!-- <gazebo>
+  <plugin name="control" filename="libgazebo_ros_control.so"/>
+</gazebo> -->
+<gazebo reference="base_link">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+  <gravity>true</gravity>
+</gazebo>
+
+<gazebo reference="1x1_base_mount_gusset_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="1x1_base_mount_gusset_2">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="1x1_base_mount_gusset_3">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="1x1_base_mount_gusset_4">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="base_arm_mount_t_slot_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="base_arm_mount_t_slot_2">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="xarm_mount_v3_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="xarm7_v4_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="back_vertical_t_slot_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="back_vertical_t_slot_2">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="1x1_sensor_mount_gusset_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="1x1_sensor_mount_gusset_2">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="top_sensor_mount_t_slot_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="2x2_vertical_t_slot_gusset_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="2x2_vertical_t_slot_gusset_2">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="FT120_lidar_mount_v11_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="FT120_lidar_v5_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="top_camera_mount_v11_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="D455_depth_camera_v6_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="zed2i_mount_v7_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="zed2i_v3_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="jetson_orin_nx_mount_v4_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="jetson_orin_nx_v3_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="respeaker_mount_v4_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="respeaker_mic_v3_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="xarm_control_box_mount_v5_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="xarm_dc_control_box_v2_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+<gazebo reference="xarm_gripper_v2_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <!-- <self_collide>true</self_collide> -->
+</gazebo>
+
+</robot>

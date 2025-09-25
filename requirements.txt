@@ -1,0 +1,36 @@
+# nanoowl
+onnx==1.17.0
+aiohttp
+# open3d==0.16.0
+# numpy==1.23.0
+
+python-dotenv
+openai
+requests
+
+# frontier
+numba==0.56.4
+# object detection
+# opencv-python
+# transformers
+# torch
+pyrealsense2
+# markupsafe==2.0.1
+
+# Pan-Tilt
+feetech-servo-sdk
+pynput
+
+# respeaker_ros2
+PyAudio==0.2.13
+SpeechRecognition==3.13.0
+click==6.7
+# numpy==1.16.2
+pixel-ring==0.1.0
+pyusb==1.0.2
+
+jupyter
+
+gtts
+sounddevice
+soundfile

@@ -1,0 +1,13 @@
+material face/Image/3319
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture sign_3319.png
+            }
+        }
+    }
+}

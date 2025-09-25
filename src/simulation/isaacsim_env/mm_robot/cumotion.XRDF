@@ -1,0 +1,456 @@
+format: "xrdf"
+
+format_version: 1.0
+
+default_joint_positions: 
+  bl_steer_joint: -0.0
+  br_steer_joint: -0.0
+  fl_steer_joint: -0.0
+  fr_steer_joint: 0.0
+  bl_wheel_joint: -0.0143
+  br_wheel_joint: -0.0143
+  fl_wheel_joint: -0.0143
+  fr_wheel_joint: -0.0143
+  xarm_joint1: 0.0
+  xarm_joint2: 0.0
+  xarm_joint3: 0.0
+  xarm_joint4: -0.0
+  xarm_joint5: -0.0
+  xarm_joint6: 0.0
+  xarm_joint7: 0.0
+  xarm_drive_joint: -0.0
+  xarm_left_inner_knuckle_joint: 0.0
+  xarm_right_inner_knuckle_joint: 0.0
+  xarm_right_outer_knuckle_joint: 0.0
+  xarm_left_finger_joint: -0.0
+  xarm_right_finger_joint: 0.0
+
+cspace: 
+  joint_names: 
+    - "xarm_joint1"
+    - "xarm_joint2"
+    - "xarm_joint3"
+    - "xarm_joint4"
+    - "xarm_joint5"
+    - "xarm_joint6"
+    - "xarm_joint7"
+    - "xarm_drive_joint"
+    - "xarm_left_inner_knuckle_joint"
+    - "xarm_right_inner_knuckle_joint"
+    - "xarm_right_outer_knuckle_joint"
+    - "xarm_left_finger_joint"
+    - "xarm_right_finger_joint"
+  acceleration_limits: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  jerk_limits: [10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000]
+
+collision: 
+  geometry: "auto_generated_collision_sphere_group"
+
+self_collision: 
+  geometry: "auto_generated_collision_sphere_group"
+  ignore: 
+    base_link: 
+      - "a_x1_base_mount_gusset_1"
+      - "back_vertical_t_slot_2"
+      - "a_x2_vertical_t_slot_gusset_1"
+      - "a_x2_vertical_t_slot_gusset_2"
+      - "a_x1_base_mount_gusset_2"
+      - "a_x1_base_mount_gusset_3"
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    bl_steer_link: 
+      - "bl_wheel_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    br_steer_link: 
+      - "br_wheel_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    fl_steer_link: 
+      - "fl_wheel_link"
+      - "fr_steer_link"
+    fr_steer_link: 
+      - "fr_wheel_link"
+    xarm_left_outer_knuckle: 
+      - "xarm_left_finger"
+      - "xarm_link_tcp"
+      - "xarm_left_inner_knuckle"
+      - "xarm_right_inner_knuckle"
+      - "xarm_right_outer_knuckle"
+    xarm_right_outer_knuckle: 
+      - "xarm_right_finger"
+    xarm_xarm_gripper_base_link: 
+      - "xarm_left_outer_knuckle"
+      - "xarm_link_tcp"
+      - "xarm_left_inner_knuckle"
+      - "xarm_right_inner_knuckle"
+      - "xarm_right_outer_knuckle"
+    xarm_link1: 
+      - "xarm_link2"
+    xarm_link2: 
+      - "xarm_link3"
+    xarm_link3: 
+      - "xarm_link4"
+    xarm_link4: 
+      - "xarm_link5"
+    xarm_link5: 
+      - "xarm_link6"
+    xarm_link6: 
+      - "xarm_link7"
+    xarm_link7: 
+      - "xarm_link_eef"
+    xarm_link_base: 
+      - "xarm_link1"
+    xarm_link_eef: 
+      - "xarm_xarm_gripper_base_link"
+    xarm_mount_v3_1: 
+      - "xarm_link_base"
+    wrist_cam_d445: 
+      - "xarm_link7"
+    respeaker_mount_v4_1: 
+      - "respeaker_mic_v3_1"
+    FT120_lidar_mount_v11_1: 
+      - "FT120_lidar_v5_1"
+      - "top_camera_mount_v11_1"
+      - "zed2i_mount_v7_1"
+      - "respeaker_mount_v4_1"
+    jetson_orin_nx_mount_v4_1: 
+      - "jetson_orin_nx_v3_1"
+    top_camera_mount_v11_1: 
+      - "D455_depth_camera_v6_1"
+      - "zed2i_mount_v7_1"
+      - "respeaker_mount_v4_1"
+    xarm_control_box_mount_v5_1: 
+      - "xarm_dc_control_box_v2_1"
+    zed2i_mount_v7_1: 
+      - "zed2i_v3_1"
+      - "respeaker_mount_v4_1"
+    a_x1_sensor_mount_gusset_1: 
+      - "top_sensor_mount_t_slot_1"
+    a_x2_vertical_t_slot_gusset_1: 
+      - "xarm_control_box_mount_v5_1"
+      - "a_x2_vertical_t_slot_gusset_2"
+      - "a_x1_base_mount_gusset_2"
+      - "a_x1_base_mount_gusset_3"
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    back_vertical_t_slot_1: 
+      - "a_x1_sensor_mount_gusset_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    back_vertical_t_slot_2: 
+      - "a_x1_sensor_mount_gusset_2"
+      - "jetson_orin_nx_mount_v4_1"
+      - "a_x2_vertical_t_slot_gusset_1"
+      - "a_x2_vertical_t_slot_gusset_2"
+      - "a_x1_base_mount_gusset_2"
+      - "a_x1_base_mount_gusset_3"
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    base_arm_mount_t_slot_2: 
+      - "xarm_mount_v3_1"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    top_sensor_mount_t_slot_1: 
+      - "FT120_lidar_mount_v11_1"
+      - "top_camera_mount_v11_1"
+      - "zed2i_mount_v7_1"
+      - "respeaker_mount_v4_1"
+    a_x1_base_mount_gusset_1: 
+      - "back_vertical_t_slot_2"
+      - "a_x2_vertical_t_slot_gusset_1"
+      - "a_x2_vertical_t_slot_gusset_2"
+      - "a_x1_base_mount_gusset_2"
+      - "a_x1_base_mount_gusset_3"
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    a_x2_vertical_t_slot_gusset_2: 
+      - "a_x1_base_mount_gusset_2"
+      - "a_x1_base_mount_gusset_3"
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    a_x1_base_mount_gusset_2: 
+      - "a_x1_base_mount_gusset_3"
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    a_x1_base_mount_gusset_3: 
+      - "a_x1_base_mount_gusset_4"
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    a_x1_base_mount_gusset_4: 
+      - "base_arm_mount_t_slot_1"
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    base_arm_mount_t_slot_1: 
+      - "base_arm_mount_t_slot_2"
+      - "back_vertical_t_slot_1"
+      - "bl_steer_link"
+      - "br_steer_link"
+      - "fl_steer_link"
+      - "fr_steer_link"
+    xarm_link_tcp: 
+      - "xarm_left_inner_knuckle"
+      - "xarm_right_inner_knuckle"
+      - "xarm_right_outer_knuckle"
+    xarm_left_inner_knuckle: 
+      - "xarm_right_inner_knuckle"
+      - "xarm_right_outer_knuckle"
+    xarm_right_inner_knuckle: 
+      - "xarm_right_outer_knuckle"
+    a_x1_sensor_mount_gusset_2: 
+      - "jetson_orin_nx_mount_v4_1"
+
+geometry: 
+  auto_generated_collision_sphere_group: 
+    spheres: 
+      xarm/xarm_link1: 
+        - center: [0.0, -0.004, -0.001]
+          radius: 0.058
+        - center: [-0.002, -0.011, -0.074]
+          radius: 0.0465
+      xarm/xarm_link2: 
+        - center: [-0.001, -0.107, 0.011]
+          radius: 0.0552
+        - center: [-0.001, -0.111, 0.074]
+          radius: 0.0534
+        - center: [0.0, -0.147, -0.0]
+          radius: 0.0517
+        - center: [0.002, -0.008, 0.097]
+          radius: 0.0316
+        - center: [-0.005, -0.046, 0.097]
+          radius: 0.031
+        - center: [-0.002, 0.023, 0.096]
+          radius: 0.0304
+      xarm/xarm_link3: 
+        - center: [0.052, -0.015, 0.001]
+          radius: 0.0512
+        - center: [0.05, 0.023, 0.002]
+          radius: 0.0502
+        - center: [0.003, 0.015, -0.061]
+          radius: 0.0428
+      xarm/xarm_link4: 
+        - center: [0.077, -0.12, -0.0]
+          radius: 0.052
+        - center: [0.08, -0.082, 0.06]
+          radius: 0.0496
+        - center: [0.078, -0.087, -0.001]
+          radius: 0.0514
+        - center: [0.016, -0.017, 0.087]
+          radius: 0.0294
+        - center: [0.002, 0.017, 0.086]
+          radius: 0.0288
+        - center: [0.078, -0.083, 0.044]
+          radius: 0.0514
+        - center: [0.044, -0.048, 0.088]
+          radius: 0.0282
+      xarm/xarm_link5: 
+        - center: [0.0, 0.042, 0.0]
+          radius: 0.0469
+        - center: [0.005, 0.014, -0.145]
+          radius: 0.0378
+        - center: [-0.013, -0.012, -0.149]
+          radius: 0.0333
+        - center: [0.016, -0.011, -0.149]
+          radius: 0.0328
+        - center: [-0.0, 0.049, -0.001]
+          radius: 0.0464
+        - center: [-0.005, 0.04, -0.118]
+          radius: 0.0257
+        - center: [-0.018, 0.004, -0.145]
+          radius: 0.0338
+        - center: [0.001, 0.065, -0.087]
+          radius: 0.0236
+        - center: [0.002, 0.073, -0.049]
+          radius: 0.0231
+      xarm/xarm_link6: 
+        - center: [0.077, 0.012, -0.0]
+          radius: 0.0464
+        - center: [-0.003, -0.003, 0.026]
+          radius: 0.0399
+        - center: [0.075, 0.033, 0.002]
+          radius: 0.0455
+      xarm/xarm_link7: 
+        - center: [0.02, 0.003, -0.013]
+          radius: 0.023
+        - center: [-0.018, 0.017, -0.014]
+          radius: 0.023
+        - center: [0.004, -0.024, -0.013]
+          radius: 0.023
+        - center: [-0.022, -0.01, -0.013]
+          radius: 0.023
+        - center: [0.007, 0.023, -0.013]
+          radius: 0.023
+        - center: [-0.003, -0.002, -0.014]
+          radius: 0.023
+        - center: [0.018, -0.015, -0.013]
+          radius: 0.023
+        - center: [-0.013, -0.021, -0.013]
+          radius: 0.023
+        - center: [-0.024, 0.003, -0.014]
+          radius: 0.023
+        - center: [-0.0, -0.043, -0.013]
+          radius: 0.0184
+      xarm/xarm_link_base: 
+        - center: [0.0, 0.0, 0.1]
+          radius: 0.0571
+        - center: [-0.0, 0.0, 0.049]
+          radius: 0.0571
+      xarm/gripper/xarm_xarm_gripper_base_link: 
+        - center: [0.0, 0.0, 0.05]
+          radius: 0.05
+        - center: [0.0, 0.0, 0.1]
+          radius: 0.05
+        - center: [0.0, 0.05, 0.1]
+          radius: 0.05
+        - center: [0.0, -0.05, 0.1]
+          radius: 0.05
+        - center: [0.0, 0.0, 0.15]
+          radius: 0.05
+      base_link: 
+        - center: [0.25, 0.15, -0.1]
+          radius: 0.1
+        - center: [0.25, -0.15, -0.1]
+          radius: 0.1
+        - center: [-0.25, -0.15, -0.1]
+          radius: 0.1
+        - center: [-0.25, 0.15, -0.1]
+          radius: 0.1
+        - center: [0.25, 0.05, -0.1]
+          radius: 0.1
+        - center: [0.25, -0.05, -0.1]
+          radius: 0.1
+        - center: [0.083, 0.15, -0.1]
+          radius: 0.1
+        - center: [-0.083, 0.15, -0.1]
+          radius: 0.1
+        - center: [0.083, -0.15, -0.1]
+          radius: 0.1
+        - center: [-0.083, -0.15, -0.1]
+          radius: 0.1
+        - center: [-0.25, 0.05, -0.1]
+          radius: 0.1
+        - center: [-0.25, -0.05, -0.1]
+          radius: 0.1
+        - center: [-0.25, 0.15, 1.2]
+          radius: 0.05
+        - center: [-0.25, -0.15, 1.2]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.0]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.0]
+          radius: 0.05
+        - center: [-0.25, 0.05, 1.2]
+          radius: 0.05
+        - center: [-0.25, -0.05, 1.2]
+          radius: 0.05
+        - center: [-0.25, -0.15, 1.125]
+          radius: 0.05
+        - center: [-0.25, -0.15, 1.05]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.975]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.9]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.825]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.75]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.675]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.6]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.525]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.45]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.375]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.3]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.225]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.15]
+          radius: 0.05
+        - center: [-0.25, -0.15, 0.075]
+          radius: 0.05
+        - center: [-0.25, 0.15, 1.125]
+          radius: 0.05
+        - center: [-0.25, 0.15, 1.05]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.975]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.9]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.825]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.75]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.675]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.6]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.525]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.45]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.375]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.3]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.225]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.15]
+          radius: 0.05
+        - center: [-0.25, 0.15, 0.075]
+          radius: 0.05

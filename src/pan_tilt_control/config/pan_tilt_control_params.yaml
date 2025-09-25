@@ -1,0 +1,12 @@
+control:
+  ros__parameters:
+    port: /dev/ttyACM0
+    brand: feetech
+    model: sts3215
+    # order is [pan, tilt], step range is 0 to 4095
+    motor_step_zero: [2126, 2026]
+    motor_direction: [-1, 1]
+    motor_step_min: [1600, 0]
+    motor_step_max: [3200, 4095]
+    both_motor_acceleration: 160 # 0 to 255
+

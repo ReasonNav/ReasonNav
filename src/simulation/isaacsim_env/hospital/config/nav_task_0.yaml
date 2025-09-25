@@ -1,0 +1,29 @@
+command: help me to buy something at the nearest vending machine
+description: reception to vending machine
+goal:
+  orientation:
+  - 0.0
+  - 0.0
+  - 0.0
+  position:
+  - 10.206384658813477
+  - 2.3723795413970947
+  - 6.661338147750939e-16
+  scale:
+  - 1.5097819566726685
+  - 1.5097819566726685
+  - 0.009999999776482582
+start:
+  orientation:
+  - 0.0
+  - 0.0
+  - 0.0
+  position:
+  - 1.0
+  - 0.0
+  - 0.0
+  scale:
+  - 0.5
+  - 0.5
+  - 0.01
+taskname: reception -> vending machine

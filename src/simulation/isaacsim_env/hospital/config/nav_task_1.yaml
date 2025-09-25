@@ -1,0 +1,30 @@
+command: Please help to deliver my CT to Dr. Emily Chen
+description: navigate from patient at consultation room 3013 to doctor at examination
+  room 3026 (Dr. Emily Chen)
+goal:
+  orientation:
+  - 0.0
+  - 0.0
+  - 1.0707520840520632
+  position:
+  - 18.77796173095703
+  - 14.19046688079834
+  - 3.9968028886505635e-15
+  scale:
+  - 1.3382285833358765
+  - 1.3382285833358765
+  - 0.009999999776482582
+start:
+  orientation:
+  - 0.0
+  - 0.0
+  - 0.9599311897251288
+  position:
+  - -39.82162094116211
+  - 15.888644218444824
+  - 5.062616992290714e-14
+  scale:
+  - 0.5
+  - 0.5
+  - 0.009999999776482582
+taskname: 3013 -> 3026

@@ -1,0 +1,11 @@
+# Default initial positions for mm_robot's ros2_control fake system
+
+initial_positions:
+  xarm_drive_joint: 0
+  xarm_joint1: 0
+  xarm_joint2: 0
+  xarm_joint3: 0
+  xarm_joint4: 0
+  xarm_joint5: 0
+  xarm_joint6: 0
+  xarm_joint7: 0

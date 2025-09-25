@@ -1,0 +1,20 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 20  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    pan_tilt_position_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+pan_tilt_position_controller:
+  ros__parameters:
+    joints:
+      - tilt_joint
+      - pan_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      # - effort

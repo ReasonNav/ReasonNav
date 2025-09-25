@@ -1,0 +1,110 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    xarm_xarm7_traj_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    xarm_xarm_gripper_traj_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    forward_position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    forward_velocity_controller:
+      type: forward_command_controller/ForwardCommandController
+      
+    pan_tilt_position_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+pan_tilt_position_controller:
+  ros__parameters:
+    joints:
+      - tilt_joint
+      - pan_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+
+xarm_xarm7_traj_controller:
+  ros__parameters:
+    action_monitor_rate: 10.0
+    command_interfaces:
+    - position
+    - velocity
+    constraints:
+      goal_time: 0.5
+      stopped_velocity_tolerance: 0.0
+      xarm_joint1:
+        goal: 0.01
+        trajectory: 1.0
+      xarm_joint2:
+        goal: 0.01
+        trajectory: 1.0
+      xarm_joint3:
+        goal: 0.01
+        trajectory: 1.0
+      xarm_joint4:
+        goal: 0.01
+        trajectory: 1.0
+      xarm_joint5:
+        goal: 0.01
+        trajectory: 1.0
+      xarm_joint6:
+        goal: 0.01
+        trajectory: 1.0
+    interface_name: position
+    joints:
+    - xarm_joint1
+    - xarm_joint2
+    - xarm_joint3
+    - xarm_joint4
+    - xarm_joint5
+    - xarm_joint6
+    - xarm_joint7
+    state_interfaces:
+    - position
+    - velocity
+    state_publish_rate: 25.0
+xarm_xarm_gripper_traj_controller:
+  ros__parameters:
+    command_interfaces:
+    - position
+    interface_name: position
+    joints:
+    - xarm_drive_joint
+    state_interfaces:
+    - position
+    - velocity
+
+forward_position_controller:
+  ros__parameters:
+    joints:
+    - fl_steering_wheel
+    - fr_steering_wheel
+    - rl_steering_wheel
+    - rr_steering_wheel
+    interface_name: position
+    command_interfaces:
+    - position
+    state_interfaces:
+    - position
+    - velocity
+
+forward_velocity_controller:
+  ros__parameters:
+    joints:
+    - fl_wheel
+    - fr_wheel
+    - rl_wheel
+    - rr_wheel
+    interface_name: velocity
+    command_interfaces:
+    - velocity
+    state_interfaces:
+    - position
+    - velocity

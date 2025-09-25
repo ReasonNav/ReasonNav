@@ -1,0 +1,29 @@
+command: to red point
+description: dummy task 0, go straight, no turn
+goal:
+  orientation:
+  - 0.0
+  - 0.0
+  - 0.0
+  position:
+  - 5.5179524421691895
+  - -0.16979320347309113
+  - -0.10961668938398361
+  scale:
+  - 1.7025535106658936
+  - 1.7025535106658936
+  - 0.14143423736095428
+start:
+  orientation:
+  - 0.0
+  - 0.0
+  - 0.0
+  position:
+  - 0.0
+  - 0.0
+  - 0.0
+  scale:
+  - 1.0
+  - 1.0
+  - 0.07373880594968796
+taskname: task0

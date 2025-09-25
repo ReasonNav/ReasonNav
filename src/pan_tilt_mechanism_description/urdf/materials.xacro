@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<robot name="pan_tilt_mechanism" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<material name="silver_default">
+  <color rgba="0.700 0.700 0.700 1.000"/>
+</material>
+<material name="steel_satin">
+  <color rgba="0.6274509803921569 0.6274509803921569 0.6274509803921569 1.0"/>
+</material>
+<material name="opaque245245246">
+  <color rgba="0.9607843137254902 0.9607843137254902 0.9647058823529412 1.0"/>
+</material>
+<material name="opaque01280">
+  <color rgba="0.0 0.5019607843137255 0.0 1.0"/>
+</material>
+
+</robot>
